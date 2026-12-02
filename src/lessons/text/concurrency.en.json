@@ -1,0 +1,70 @@
+{
+  "title": "Two people, one seat",
+  "body": "Two customers try to book the last seat at the same moment. See how locking prevents a double booking.",
+  "notice": "Without locking both bookings succeed and the flight is oversold.",
+  "controls": {
+    "locking": {
+      "label": "Concurrency control",
+      "options": {
+        "none": "No locking",
+        "lock": "Row lock"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "One seat left",
+      "body": "Alice and Bob both want the last seat on a flight. The database says 1 seat is left.",
+      "changed": "Seats left: 1"
+    },
+    "readBoth": {
+      "short": "Read",
+      "title": "Both read: 1 seat free",
+      "body": "Each reads the seat count at the same time and sees 1. Neither knows about the other.",
+      "changed": "Both see 1"
+    },
+    "bookBoth": {
+      "short": "Book",
+      "title": "Both book it",
+      "body": "Each books a seat they believe is free. The database accepts both writes.",
+      "changed": "Oversold: 1"
+    },
+    "whyNone": {
+      "short": "Why",
+      "title": "A lost-update race",
+      "body": "Both decisions were based on data that changed under them. This is a race condition, a classic concurrency bug.",
+      "changed": "Seats left: -1"
+    },
+    "lockA": {
+      "short": "Lock",
+      "title": "Alice locks the seat",
+      "body": "Alice's transaction reads the seat count and locks that row so nobody else can change it meanwhile.",
+      "changed": "Row locked by Alice"
+    },
+    "waitB": {
+      "short": "Wait",
+      "title": "Bob has to wait",
+      "body": "Bob's read waits for the lock instead of seeing a stale number.",
+      "changed": "Bob: waiting"
+    },
+    "commitA": {
+      "short": "Commit",
+      "title": "Alice books and commits",
+      "body": "Alice takes the seat and commits. The lock is released.",
+      "changed": "Seats left: 0"
+    },
+    "fullB": {
+      "short": "Full",
+      "title": "Bob sees the truth",
+      "body": "Now Bob reads 0 seats and is told the flight is full. No double booking.",
+      "changed": "Oversold: 0"
+    },
+    "whyLock": {
+      "short": "Why",
+      "title": "Isolation keeps transactions apart",
+      "body": "Locks, or equivalent techniques, make concurrent transactions behave as if they ran one at a time. It costs some waiting.",
+      "changed": "Correct, with a little waiting"
+    }
+  }
+}

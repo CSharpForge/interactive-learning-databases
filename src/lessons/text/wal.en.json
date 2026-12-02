@@ -1,0 +1,78 @@
+{
+  "title": "Surviving a crash: the write-ahead log",
+  "body": "Memory is fast but forgets at a power cut. See how a log on disk lets the database promise that a committed write survives.",
+  "notice": "Turn the log off and the acknowledged write disappears in the crash.",
+  "controls": {
+    "wal": {
+      "label": "Use a write-ahead log"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "A value on disk and in memory",
+      "body": "The database keeps x=1 on disk and a copy in memory. Changes are made in memory first because it is fast.",
+      "changed": "x = 1"
+    },
+    "write": {
+      "short": "Write",
+      "title": "A write arrives: x = 2",
+      "body": "The app asks to set x to 2. The database changes its copy in memory.",
+      "changed": "Memory: x = 2"
+    },
+    "logged": {
+      "short": "Log",
+      "title": "First, write it to the log",
+      "body": "Before answering, the database appends 'x = 2' to a log on disk. Appending is quick: a single sequential write.",
+      "changed": "Log: x = 2"
+    },
+    "ackWal": {
+      "short": "Commit",
+      "title": "Now acknowledge",
+      "body": "The change is safe on disk, so the database tells the app it is committed.",
+      "changed": "Committed"
+    },
+    "ackNoWal": {
+      "short": "Commit",
+      "title": "Acknowledge straight away",
+      "body": "With no log the database just changes memory and says OK. The disk still holds x = 1.",
+      "changed": "Committed, but only in memory"
+    },
+    "crash": {
+      "short": "Crash",
+      "title": "Power cut",
+      "body": "The machine loses power. Everything in memory is gone.",
+      "changed": "Memory wiped"
+    },
+    "replay": {
+      "short": "Replay",
+      "title": "Recovery: replay the log",
+      "body": "On restart the database reads the log and re-applies every change that was committed but not yet saved to the data files.",
+      "changed": "Replaying the log"
+    },
+    "recovered": {
+      "short": "Safe",
+      "title": "Nothing was lost",
+      "body": "x is 2 again. The log made the promise 'committed means durable' come true.",
+      "changed": "Writes lost: 0"
+    },
+    "lost": {
+      "short": "Lost",
+      "title": "The write is gone",
+      "body": "The database restarts from the disk, which says x = 1. The app was told x = 2 was committed, but it vanished.",
+      "changed": "Writes lost: 1"
+    },
+    "whyWal": {
+      "short": "Why",
+      "title": "Durability",
+      "body": "Nearly every serious database logs changes before applying them. The same log is how replicas and backups stay in sync.",
+      "changed": "Durable"
+    },
+    "whyNoWal": {
+      "short": "Why",
+      "title": "Speed bought with risk",
+      "body": "Skipping the log is faster, but a crash can lose acknowledged writes. Use it only for data you can recreate.",
+      "changed": "Fast, but risky"
+    }
+  }
+}

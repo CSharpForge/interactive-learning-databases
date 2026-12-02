@@ -1,0 +1,60 @@
+{
+  "title": "Normalization: store each fact once",
+  "body": "Copy the same address into every order and a change becomes a hunt. Store it once and point to it instead.",
+  "notice": "Move Alice's address and count how many places must change, and how many can be forgotten.",
+  "controls": {
+    "normalized": {
+      "label": "Store addresses once (normalized)"
+    }
+  },
+  "steps": {
+    "startWide": {
+      "short": "Start",
+      "title": "Alice has three orders",
+      "body": "Her address is copied onto every order row: three copies of the same fact.",
+      "changed": "Copies of the address: 3"
+    },
+    "startOne": {
+      "short": "Start",
+      "title": "Alice has three orders",
+      "body": "Her address is stored once, in a customers table. Each order only holds a reference to Alice.",
+      "changed": "Copies of the address: 1"
+    },
+    "move": {
+      "short": "Move",
+      "title": "Alice moves house",
+      "body": "Her address has to change. How many places that touches depends on how the data is organised.",
+      "changed": "Address must change"
+    },
+    "updateWide": {
+      "short": "Update",
+      "title": "Update every copy",
+      "body": "A script updates the order rows one by one, and crashes after two. The third still shows the old address.",
+      "changed": "Stale rows: 1"
+    },
+    "resultWide": {
+      "short": "Result",
+      "title": "Now the data disagrees with itself",
+      "body": "One customer, two addresses. Shipments may go to the wrong place, and nobody knows which copy is right.",
+      "changed": "Copies disagree"
+    },
+    "updateOne": {
+      "short": "Update",
+      "title": "Update one record",
+      "body": "A single row in the customers table changes. All three orders point to it.",
+      "changed": "Rows changed: 1"
+    },
+    "resultOne": {
+      "short": "Result",
+      "title": "Every order is right",
+      "body": "There is only one copy, so it cannot disagree with itself.",
+      "changed": "Stale rows: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "One fact, one place",
+      "body": "Normalizing avoids update mistakes. The cost is joining tables when you read, which is the trade-off later lessons explore.",
+      "changed": "Simple updates"
+    }
+  }
+}

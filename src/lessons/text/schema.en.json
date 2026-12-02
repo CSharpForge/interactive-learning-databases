@@ -1,0 +1,82 @@
+{
+  "title": "Design a schema",
+  "body": "A shop has three jobs: checkout, search and a monthly report. Choose how to store the data and see which jobs are fast enough.",
+  "notice": "Each choice helps one job and hurts another: a column store helps reports but slows checkout, and normalization wins some of that back.",
+  "controls": {
+    "index": {
+      "label": "Index on the searched column"
+    },
+    "normalized": {
+      "label": "Normalized tables"
+    },
+    "store": {
+      "label": "Storage layout",
+      "options": {
+        "row": "Row store",
+        "column": "Column store"
+      }
+    }
+  },
+  "steps": {
+    "shop": {
+      "short": "Goals",
+      "title": "Three jobs",
+      "body": "Checkout must finish in 50 ms, search in 100 ms and the monthly report in 10 seconds.",
+      "changed": "Goals: 3"
+    },
+    "checkoutOk": {
+      "short": "Checkout",
+      "title": "Checkout is fast enough",
+      "body": "{{checkout}} ms: within the 50 ms goal.",
+      "changed": "Checkout: {{checkout}} ms"
+    },
+    "checkoutSlow": {
+      "short": "Checkout",
+      "title": "Checkout is too slow",
+      "body": "{{checkout}} ms: over the 50 ms goal. Duplicated data means more rows to write, and column stores write slowly.",
+      "changed": "Checkout: {{checkout}} ms"
+    },
+    "searchOk": {
+      "short": "Search",
+      "title": "Search is fast enough",
+      "body": "{{search}} ms: the index finds rows directly.",
+      "changed": "Search: {{search}} ms"
+    },
+    "searchSlow": {
+      "short": "Search",
+      "title": "Search is too slow",
+      "body": "{{search}} ms: without an index each search reads the whole table.",
+      "changed": "Search: {{search}} ms"
+    },
+    "reportOk": {
+      "short": "Report",
+      "title": "The report is fast enough",
+      "body": "{{report}} s: the column store reads just the columns it needs.",
+      "changed": "Report: {{report}} s"
+    },
+    "reportSlow": {
+      "short": "Report",
+      "title": "The report is too slow",
+      "body": "{{report}} s: a row store reads every column of every row for a report that needs two.",
+      "changed": "Report: {{report}} s"
+    },
+    "verdictPerfect": {
+      "short": "Verdict",
+      "title": "All three goals met",
+      "body": "Fast checkout, fast search and a quick report. Real systems often get there by using more than one kind of database.",
+      "changed": "Goals met: 3 of 3"
+    },
+    "verdictClose": {
+      "short": "Verdict",
+      "title": "Two out of three",
+      "body": "One job misses its goal. Look at which job went red and which setting helps it, and what that setting costs the others.",
+      "changed": "Goals met: {{pass}} of 3"
+    },
+    "verdictBad": {
+      "short": "Verdict",
+      "title": "Not yet",
+      "body": "Most jobs miss their goals. Try one change at a time and watch the three jobs react.",
+      "changed": "Goals met: {{pass}} of 3"
+    }
+  }
+}

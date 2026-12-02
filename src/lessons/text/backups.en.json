@@ -1,0 +1,64 @@
+{
+  "title": "Backups and point-in-time recovery",
+  "body": "A bad command wipes a table at 2 pm. See how much you lose with nightly backups, and how logs let you rewind to the minute before.",
+  "notice": "Replicas do not protect you here: they copy the mistake within moments. Only backups can.",
+  "controls": {
+    "backup": {
+      "label": "Backup strategy",
+      "options": {
+        "nightly": "Nightly backup only",
+        "pitr": "Backup plus log archive"
+      }
+    }
+  },
+  "steps": {
+    "normal": {
+      "short": "Normal",
+      "title": "A normal day",
+      "body": "A full backup is taken at 02:00. If logs are archived, every change is also saved as it happens.",
+      "changed": "Backup: 02:00"
+    },
+    "mistake": {
+      "short": "Oops",
+      "title": "14:00: a DELETE without WHERE",
+      "body": "Someone runs a delete with no filter and the table is wiped. Replicas copy the deletion within seconds.",
+      "changed": "Data wiped"
+    },
+    "restoreNightly": {
+      "short": "Restore",
+      "title": "Restore last night's backup",
+      "body": "The only option is the 02:00 backup. Restoring takes about 20 minutes.",
+      "changed": "Restoring…"
+    },
+    "restorePitr": {
+      "short": "Restore",
+      "title": "Restore, then replay the logs",
+      "body": "Restore the 02:00 backup, then replay the archived log up to 13:59, the minute before the mistake.",
+      "changed": "Replaying to 13:59"
+    },
+    "resultNightly": {
+      "short": "Loss",
+      "title": "Twelve hours of data are gone",
+      "body": "Everything written between 02:00 and 14:00 is lost: orders, signups, edits.",
+      "changed": "Data lost: 12 h"
+    },
+    "resultPitr": {
+      "short": "Rewound",
+      "title": "Back to one minute before",
+      "body": "The database is exactly as it was at 13:59. About a minute of data is lost, not twelve hours.",
+      "changed": "Data lost: about 1 min"
+    },
+    "whyNightly": {
+      "short": "Why",
+      "title": "Nightly is the minimum",
+      "body": "Nightly backups are far better than none, but your recovery point can be a day old.",
+      "changed": "Recovery point: 02:00"
+    },
+    "whyPitr": {
+      "short": "Why",
+      "title": "Choose how much you can lose",
+      "body": "Point-in-time recovery shrinks the loss to minutes. Also test restores regularly: an untested backup is only a hope.",
+      "changed": "Recovery point: 13:59"
+    }
+  }
+}

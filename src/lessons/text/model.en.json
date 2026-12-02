@@ -1,0 +1,64 @@
+{
+  "title": "Tables or documents?",
+  "body": "The same page can be stored as joined tables or as one self-contained document. Compare reading and updating.",
+  "notice": "Documents read in one go but are costly to change; tables join on read but change in one place.",
+  "controls": {
+    "model": {
+      "label": "Data model",
+      "options": {
+        "relational": "Relational tables",
+        "document": "Documents"
+      }
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Ask",
+      "title": "Show a blog post page",
+      "body": "The page needs the post, its author's name and its comments.",
+      "changed": "One page"
+    },
+    "readRel": {
+      "short": "Read",
+      "title": "Join three tables",
+      "body": "The database joins posts, authors and comments: about 12 ms.",
+      "changed": "Read: 12 ms"
+    },
+    "readDoc": {
+      "short": "Read",
+      "title": "Read one document",
+      "body": "Everything is stored together in one document, so one read returns it all: about 3 ms.",
+      "changed": "Read: 3 ms"
+    },
+    "rename": {
+      "short": "Rename",
+      "title": "The author renames themselves",
+      "body": "Their display name must change everywhere it is shown.",
+      "changed": "Name must change"
+    },
+    "updateRel": {
+      "short": "Update",
+      "title": "One row changes",
+      "body": "The name is stored once in the authors table, so a single row update fixes every page.",
+      "changed": "Rows to update: 1"
+    },
+    "updateDoc": {
+      "short": "Update",
+      "title": "Hundreds of documents change",
+      "body": "The name was copied into every post and comment: about {{copies}} documents must be rewritten, and missing one leaves old names behind.",
+      "changed": "Rows to update: {{copies}}"
+    },
+    "whyRel": {
+      "short": "Why",
+      "title": "Relational: flexible questions",
+      "body": "Tables suit data with many relationships and unpredictable queries. Joins cost a little on every read.",
+      "changed": "Joins on read"
+    },
+    "whyDoc": {
+      "short": "Why",
+      "title": "Documents: fast reads of known shapes",
+      "body": "Documents suit data read as a whole, such as a profile or a product page. Duplicated data makes changes harder.",
+      "changed": "Duplication on write"
+    }
+  }
+}

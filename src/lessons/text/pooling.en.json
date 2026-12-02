@@ -1,0 +1,63 @@
+{
+  "title": "Connection pooling",
+  "body": "Opening a database connection is slow and the database allows only a few at once. See what happens when clients arrive in a crowd.",
+  "notice": "Without a pool the extra clients are refused. With one they simply wait their turn.",
+  "controls": {
+    "clients": {
+      "label": "Clients at once"
+    },
+    "pool": {
+      "label": "Use a connection pool"
+    }
+  },
+  "steps": {
+    "limit": {
+      "short": "Limit",
+      "title": "The database allows {{max}} connections",
+      "body": "Each connection uses memory on the database, so it has a hard limit.",
+      "changed": "Limit: {{max}}"
+    },
+    "burst": {
+      "short": "Burst",
+      "title": "{{clients}} clients arrive together",
+      "body": "Each needs a connection to run its query.",
+      "changed": "Clients: {{clients}}"
+    },
+    "openEach": {
+      "short": "Connect",
+      "title": "No pool: everyone connects on their own",
+      "body": "Every client opens a new connection, which takes about 20 ms of setup each. The first {{max}} get in.",
+      "changed": "Connections open: {{max}}"
+    },
+    "refused": {
+      "short": "Refused",
+      "title": "The rest are refused",
+      "body": "{{refused}} clients get 'too many connections' errors, even though the database is not busy.",
+      "changed": "Refused: {{refused}}"
+    },
+    "allFit": {
+      "short": "Fits",
+      "title": "Everyone fit",
+      "body": "With this few clients every one gets a connection. Add more clients to see what breaks.",
+      "changed": "Refused: 0"
+    },
+    "shared": {
+      "short": "Shared",
+      "title": "With a pool: connections are shared",
+      "body": "The pool keeps {{max}} connections open and lends them out. Extra clients wait a moment instead of failing.",
+      "changed": "Waiting: {{waiting}}"
+    },
+    "resultPool": {
+      "short": "Served",
+      "title": "Everyone is served",
+      "body": "All {{clients}} clients were served by the same {{max}} connections, with no setup cost per request.",
+      "changed": "Refused: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Reuse beats reconnecting",
+      "body": "A pool avoids the setup cost and protects the database from too many connections. Nearly every production app uses one.",
+      "changed": "Pool your connections"
+    }
+  }
+}

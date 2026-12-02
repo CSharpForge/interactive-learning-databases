@@ -1,0 +1,47 @@
+{
+  "title": "Inside an index: the B-tree",
+  "body": "Indexes are usually B-trees: shallow, wide trees. See how few steps it takes to find a row, even among a billion.",
+  "notice": "A billion rows need only five levels. Each level is one disk read.",
+  "controls": {
+    "rows": {
+      "label": "Rows in the table",
+      "options": {
+        "1000": "1,000",
+        "1000000": "1 million",
+        "1000000000": "1 billion"
+      }
+    }
+  },
+  "steps": {
+    "tree": {
+      "short": "Tree",
+      "title": "A tree of pages",
+      "body": "Each page holds about 100 keys and points to up to 100 child pages. For {{rowsFmt}} rows the tree is only {{levels}} levels deep.",
+      "changed": "Levels: {{levels}}"
+    },
+    "root": {
+      "short": "Root",
+      "title": "Start at the root",
+      "body": "The root page splits the key space into 100 ranges. The database picks the one that contains your key.",
+      "changed": "Disk reads: 1"
+    },
+    "descend": {
+      "short": "Down",
+      "title": "Level {{n}} of {{levels}}",
+      "body": "Each page narrows the search by another factor of about 100.",
+      "changed": "Disk reads: {{n}}"
+    },
+    "leaf": {
+      "short": "Leaf",
+      "title": "The leaf points to the row",
+      "body": "The leaf page holds the key and the address of the row. That is the last read.",
+      "changed": "Disk reads: {{levels}}"
+    },
+    "result": {
+      "short": "Result",
+      "title": "Depth grows very slowly",
+      "body": "Every time the table grows a hundredfold the tree gains one level. {{rowsFmt}} rows cost just {{levels}} reads.",
+      "changed": "{{levels}} reads for {{rowsFmt}} rows"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Why indexes make queries fast",
+  "body": "Finding one row among thousands is a search problem. Compare reading every page with jumping straight to the right one.",
+  "notice": "Make the table bigger: a full scan slows in proportion, an index barely notices.",
+  "controls": {
+    "rows": {
+      "label": "Rows in the table",
+      "options": {
+        "1000": "1,000",
+        "100000": "100,000",
+        "10000000": "10 million"
+      }
+    },
+    "index": {
+      "label": "Use an index"
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Ask",
+      "title": "Find one customer",
+      "body": "SELECT * FROM users WHERE email = '…'. The table has {{rowsFmt}} rows spread across pages on disk.",
+      "changed": "Rows: {{rowsFmt}}"
+    },
+    "scanPages": {
+      "short": "Scan",
+      "title": "No index: read page after page",
+      "body": "Without an index the database has no shortcut. It starts at page 1 and checks every row, one page at a time.",
+      "changed": "Reading page 1"
+    },
+    "scanFound": {
+      "short": "Scan",
+      "title": "Keep going until found",
+      "body": "The matching row is on page 3, but the database cannot know that, so it had to read pages 1, 2 and 3 in full.",
+      "changed": "Pages read: 3"
+    },
+    "resultScan": {
+      "short": "Slow",
+      "title": "A full table scan",
+      "body": "About {{ms}} ms for this table. Double the rows and the time doubles too: the cost grows with the table.",
+      "changed": "Time: {{ms}} ms"
+    },
+    "whyScan": {
+      "short": "Why",
+      "title": "Fine when small, painful when big",
+      "body": "A scan is perfectly good for a tiny table. For a big one it is the usual reason a query that was fast last year is slow today.",
+      "changed": "Cost grows with the table"
+    },
+    "lookupIndex": {
+      "short": "Index",
+      "title": "With an index: look it up",
+      "body": "An index is a sorted structure that points to rows. The database walks {{levels}} levels of it instead of reading the table.",
+      "changed": "Index levels: {{levels}}"
+    },
+    "jumpPage": {
+      "short": "Jump",
+      "title": "Jump straight to the page",
+      "body": "The index says the row is on page 3. The database reads that one page and ignores the rest.",
+      "changed": "One data page read"
+    },
+    "resultIdx": {
+      "short": "Fast",
+      "title": "Found in about 1 ms",
+      "body": "About {{levels}} index reads plus one page, around 1 ms, whether the table has a thousand rows or ten million.",
+      "changed": "Time: 1 ms"
+    },
+    "whyIdx": {
+      "short": "Why",
+      "title": "Indexes trade space and write speed for read speed",
+      "body": "An index must be kept up to date on every write and takes disk space. Add one for columns you search by often.",
+      "changed": "Reads faster, writes a bit slower"
+    }
+  }
+}

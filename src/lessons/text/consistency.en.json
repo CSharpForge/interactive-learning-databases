@@ -1,0 +1,76 @@
+{
+  "title": "Consistency or availability?",
+  "body": "When a network split cuts a node off, a database must choose: refuse requests to stay correct, or keep answering and risk disagreeing.",
+  "notice": "No setting gives both during a split. Compare how each choice behaves.",
+  "controls": {
+    "choice": {
+      "label": "During a network split",
+      "options": {
+        "consistency": "Stay consistent",
+        "availability": "Stay available"
+      }
+    }
+  },
+  "steps": {
+    "normal": {
+      "short": "Normal",
+      "title": "Three nodes, one truth",
+      "body": "Each node holds a copy of the data. All three agree: version 1.",
+      "changed": "Nodes agree"
+    },
+    "partition": {
+      "short": "Split",
+      "title": "The network splits",
+      "body": "Node 3 is cut off from the others, and a client is stuck on its side.",
+      "changed": "Node 3 unreachable"
+    },
+    "writeCp": {
+      "short": "Refuse",
+      "title": "Refuse the write",
+      "body": "The isolated node cannot reach a majority, so it refuses to accept changes rather than risk disagreeing. The client sees an error.",
+      "changed": "Writes accepted: 0%"
+    },
+    "readCp": {
+      "short": "Correct",
+      "title": "Reads stay correct",
+      "body": "Everything still readable is correct. The cost is that some clients cannot write.",
+      "changed": "Correct reads: 100%"
+    },
+    "healCp": {
+      "short": "Healed",
+      "title": "The split heals",
+      "body": "Node 3 rejoins and catches up. No conflicts to resolve.",
+      "changed": "Nodes agree"
+    },
+    "writeAp": {
+      "short": "Accept",
+      "title": "Accept the write",
+      "body": "The isolated node accepts version 2 so the client is not turned away. The other nodes know nothing about it.",
+      "changed": "Nodes disagree: 1"
+    },
+    "readAp": {
+      "short": "Stale",
+      "title": "Reads can be stale",
+      "body": "A client on the other side reads version 1 while node 3 holds version 2: two truths at once.",
+      "changed": "Correct reads: 50%"
+    },
+    "healAp": {
+      "short": "Healed",
+      "title": "The split heals, nodes reconcile",
+      "body": "The nodes compare notes and settle on version 2. The data is eventually consistent.",
+      "changed": "Nodes agree again"
+    },
+    "whyCp": {
+      "short": "Why",
+      "title": "Consistency first",
+      "body": "Choose it for money and inventory: a refusal is better than a wrong answer.",
+      "changed": "Correct, sometimes unavailable"
+    },
+    "whyAp": {
+      "short": "Why",
+      "title": "Availability first",
+      "body": "Choose it for feeds, carts and counters, where being up matters more than being exactly current.",
+      "changed": "Always up, eventually correct"
+    }
+  }
+}

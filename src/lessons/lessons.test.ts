@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'vitest'
+import i18n from '../i18n'
+import type { Lesson, Params, Step } from '../story/types'
+import { chapters, lessons } from './index'
+
+function combos(l: Lesson): Params[] {
+  let out: Params[] = [{ ...l.defaults }]
+  for (const c of l.controls) {
+    const values: (string | number | boolean)[] =
+      c.kind === 'select' ? c.options : c.kind === 'toggle' ? [true, false] : [c.min, Math.round((c.min + c.max) / 2 / c.step) * c.step, c.max]
+    out = out.flatMap((p) => values.map((v) => ({ ...p, [c.id]: v })))
+  }
+  return out
+}
+
+const has = (key: string) => i18n.exists(key, { lng: 'en' })
+
+describe('lesson registry', () => {
+  it('has unique ids, sequential numbers and 12 lessons in 4 chapters', () => {
+    expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
+    expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
+    expect(lessons).toHaveLength(12)
+    expect(chapters).toHaveLength(4)
+  })
+
+  it('has English text for every chapter and lesson header', () => {
+    for (const c of chapters) {
+      expect(has(`chapters.${c.id}.title`), c.id).toBe(true)
+      expect(has(`chapters.${c.id}.blurb`), c.id).toBe(true)
+    }
+    for (const l of lessons) {
+      for (const f of ['title', 'body', 'notice']) expect(has(`lessons.${l.id}.${f}`), `${l.id}.${f}`).toBe(true)
+      for (const c of l.controls) {
+        expect(has(`lessons.${l.id}.controls.${c.id}.label`), `${l.id} control ${c.id}`).toBe(true)
+        if (c.kind === 'select') for (const o of c.options) expect(has(`lessons.${l.id}.controls.${c.id}.options.${o}`), `${l.id} option ${o}`).toBe(true)
+      }
+    }
+  })
+})
+
+describe.each(lessons.map((l) => [l.id, l] as const))('story: %s', (_id, lesson) => {
+  const base = lesson.textBase ?? `lessons.${lesson.id}.steps`
+
+  it('plays under every control combination with complete text', () => {
+    for (const p of combos(lesson)) {
+      const steps: Step[] = lesson.story(p)
+      const where = JSON.stringify(p)
+      expect(steps.length, where).toBeGreaterThanOrEqual(3)
+      expect(new Set(steps.map((s) => s.key)).size, `unique keys ${where}`).toBe(steps.length)
+      for (const s of steps) {
+        for (const f of ['short', 'title', 'body', 'changed']) expect(has(`${base}.${s.text ?? s.key}.${f}`), `${where} ${s.key}.${f}`).toBe(true)
+        expect(has(`tags.${s.tag}`), s.tag).toBe(true)
+        for (const mt of s.metrics) {
+          expect(has(`metrics.${mt.id}`), `metric ${mt.id}`).toBe(true)
+          expect(has(`units.${mt.unit}`), `unit ${mt.unit}`).toBe(true)
+        }
+        const sc = s.scene
+        const named = sc.kind === 'route' ? sc.nodes : sc.kind === 'fleet' ? [sc.lb, ...sc.servers] : sc.kind === 'sequence' ? sc.actors : sc.kind === 'stack' ? sc.layers : []
+        for (const n of named) {
+          expect(has(n.labelKey ?? `nodes.${n.id}`), `label ${n.id}`).toBe(true)
+          if (n.chip) expect(has(n.chip.key), n.chip.key).toBe(true)
+        }
+        if (sc.kind === 'route') expect(sc.at).toBeLessThan(sc.nodes.length)
+        if (sc.kind === 'fleet') expect(sc.servers.length).toBeLessThanOrEqual(4)
+        if (sc.kind === 'sequence') {
+          expect(sc.actors.length).toBeLessThanOrEqual(3)
+          expect(sc.messages.length).toBeLessThanOrEqual(sc.rows)
+          for (const msg of sc.messages) {
+            expect(msg.from).toBeLessThan(sc.actors.length)
+            expect(msg.to).toBeLessThan(sc.actors.length)
+          }
+        }
+        if (sc.kind === 'stack') expect(sc.layers.length).toBeLessThanOrEqual(5)
+        for (const v of Object.values(s.params ?? {})) if (typeof v === 'string' && v.startsWith('t:')) expect(has(v.slice(2)), v).toBe(true)
+      }
+    }
+  })
+})
+
+describe('what the lessons teach', () => {
+  const story = (id: string, p: Params) => lessons.find((l) => l.id === id)!.story(p)
+  const lastMetric = (steps: Step[], id: string) => steps.at(-1)!.metrics.find((x) => x.id === id)?.n
+  const metricAt = (steps: Step[], key: string, id: string) => steps.find((s) => s.key === key)!.metrics.find((x) => x.id === id)?.n
+
+  it('an index reads a handful of rows however big the table, a scan reads them all', () => {
+    const scan = story('index-scan', { rows: '10000000', index: false }), idx = story('index-scan', { rows: '10000000', index: true })
+    expect(lastMetric(idx, 'rowsRead')!).toBeLessThan(10)
+    expect(lastMetric(scan, 'rowsRead')!).toBeGreaterThan(1000000)
+    expect(lastMetric(scan, 'time')!).toBeGreaterThan(lastMetric(idx, 'time')!)
+  })
+
+  it('a B-tree stays shallow: five levels hold a billion rows', () => {
+    expect(lastMetric(story('btree', { rows: '1000' }), 'levels')).toBe(2)
+    expect(lastMetric(story('btree', { rows: '1000000' }), 'levels')).toBe(3)
+    expect(lastMetric(story('btree', { rows: '1000000000' }), 'levels')).toBe(5)
+  })
+
+  it('storing the address once leaves nothing stale', () => {
+    expect(lastMetric(story('normalization', { normalized: true }), 'stale')).toBe(0)
+    expect(lastMetric(story('normalization', { normalized: true }), 'copies')).toBe(1)
+    expect(lastMetric(story('normalization', { normalized: false }), 'stale')).toBe(1)
+  })
+
+  it('a transaction keeps the total at 200, a crash without one loses 100', () => {
+    expect(lastMetric(story('transfer', { transaction: true }), 'total')).toBe(200)
+    expect(lastMetric(story('transfer', { transaction: false }), 'total')).toBe(100)
+  })
+
+  it('a row lock prevents the double booking', () => {
+    expect(lastMetric(story('concurrency', { locking: 'none' }), 'oversold')).toBe(1)
+    expect(lastMetric(story('concurrency', { locking: 'lock' }), 'oversold')).toBe(0)
+  })
+
+  it('the write-ahead log makes a committed write survive the crash', () => {
+    expect(lastMetric(story('wal', { wal: true }), 'lostWrites')).toBe(0)
+    expect(lastMetric(story('wal', { wal: false }), 'lostWrites')).toBe(1)
+  })
+
+  it('documents read faster but need far more updates than tables', () => {
+    const rel = story('model', { model: 'relational' }), doc = story('model', { model: 'document' })
+    expect(lastMetric(doc, 'readMs')!).toBeLessThan(lastMetric(rel, 'readMs')!)
+    expect(lastMetric(rel, 'rowsUpdated')).toBe(1)
+    expect(lastMetric(doc, 'rowsUpdated')!).toBeGreaterThan(100)
+  })
+
+  it('staying consistent refuses writes, staying available lets nodes disagree', () => {
+    expect(metricAt(story('consistency', { choice: 'consistency' }), 'writeCp', 'writesAccepted')).toBe(0)
+    expect(metricAt(story('consistency', { choice: 'availability' }), 'writeAp', 'diverged')).toBe(1)
+    expect(metricAt(story('consistency', { choice: 'availability' }), 'readAp', 'readsCorrect')).toBe(50)
+    expect(lastMetric(story('consistency', { choice: 'availability' }), 'diverged')).toBe(0)
+  })
+
+  it('a column store reads a quarter of the data for a one-column query', () => {
+    expect(lastMetric(story('row-column', { store: 'column' }), 'dataRead')).toBe(100)
+    expect(lastMetric(story('row-column', { store: 'row' }), 'dataRead')).toBe(400)
+  })
+
+  it('without a pool the clients beyond the limit are refused', () => {
+    expect(lastMetric(story('pooling', { clients: 8, pool: false }), 'refused')).toBe(4)
+    expect(lastMetric(story('pooling', { clients: 8, pool: true }), 'refused')).toBe(0)
+    expect(lastMetric(story('pooling', { clients: 3, pool: false }), 'refused')).toBe(0)
+  })
+
+  it('point-in-time recovery loses a minute, a nightly backup loses twelve hours', () => {
+    expect(lastMetric(story('backups', { backup: 'nightly' }), 'lostMin')).toBe(720)
+    expect(lastMetric(story('backups', { backup: 'pitr' }), 'lostMin')).toBe(1)
+  })
+
+  it('the schema sandbox needs all three right choices to meet every goal', () => {
+    expect(story('schema', { index: true, normalized: true, store: 'column' }).at(-1)!.key).toBe('verdictPerfect')
+    expect(story('schema', { index: true, normalized: true, store: 'row' }).at(-1)!.key).toBe('verdictClose')
+    expect(story('schema', { index: false, normalized: false, store: 'row' }).at(-1)!.key).toBe('verdictBad')
+  })
+})

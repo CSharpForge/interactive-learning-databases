@@ -1,0 +1,64 @@
+{
+  "title": "Row store vs column store",
+  "body": "A query for the average price needs one column. See how much data each storage layout has to read.",
+  "notice": "The column store reads a quarter of the data. That gap grows with every extra column.",
+  "controls": {
+    "store": {
+      "label": "Storage layout",
+      "options": {
+        "row": "Row store",
+        "column": "Column store"
+      }
+    }
+  },
+  "steps": {
+    "table": {
+      "short": "Table",
+      "title": "A table of a million rows",
+      "body": "Four columns of 100 MB each: id, name, city, price. 400 MB in total.",
+      "changed": "400 MB in total"
+    },
+    "query": {
+      "short": "Query",
+      "title": "Average price",
+      "body": "The query needs only the price of every row.",
+      "changed": "AVG(price)"
+    },
+    "readRow": {
+      "short": "Read",
+      "title": "Row store: read everything",
+      "body": "Rows are stored whole, so the database must read every column of every row to get the prices: 400 MB.",
+      "changed": "Data read: 400 MB"
+    },
+    "readCol": {
+      "short": "Read",
+      "title": "Column store: read one column",
+      "body": "Each column lives in its own file, so the database reads only price: 100 MB.",
+      "changed": "Data read: 100 MB"
+    },
+    "resultRow": {
+      "short": "Slow",
+      "title": "Four seconds",
+      "body": "Reading 400 MB takes about 4 seconds on this disk.",
+      "changed": "Time: 4 s"
+    },
+    "resultCol": {
+      "short": "Fast",
+      "title": "One second",
+      "body": "Reading 100 MB takes about 1 second. Columns also compress very well.",
+      "changed": "Time: 1 s"
+    },
+    "whyRow": {
+      "short": "Why",
+      "title": "Great for transactions",
+      "body": "Row stores are fast at reading or writing one whole row, which is what shops and apps mostly do.",
+      "changed": "Good for: lookups and writes"
+    },
+    "whyCol": {
+      "short": "Why",
+      "title": "Great for analytics",
+      "body": "Column stores shine on reports that scan a few columns over millions of rows, but updating single rows is slower.",
+      "changed": "Good for: reports"
+    }
+  }
+}

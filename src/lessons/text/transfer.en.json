@@ -1,0 +1,60 @@
+{
+  "title": "Transactions: all or nothing",
+  "body": "Moving money takes two steps: take it out, put it in. See what a crash in between does with and without a transaction.",
+  "notice": "Without a transaction the money vanishes. With one, the half-finished transfer is undone.",
+  "controls": {
+    "transaction": {
+      "label": "Wrap the transfer in a transaction"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Two accounts, 100 each",
+      "body": "A transfer of 100 from account A to account B needs two changes. Together they hold 200.",
+      "changed": "Total: 200"
+    },
+    "debit": {
+      "short": "Debit",
+      "title": "Step 1: take 100 out of A",
+      "body": "The app subtracts 100 from account A.",
+      "changed": "Account A: 0"
+    },
+    "debitTx": {
+      "short": "Debit",
+      "title": "Step 1: take 100 out of A, in a transaction",
+      "body": "The app starts a transaction and subtracts 100 from A. Nothing is final until it commits.",
+      "changed": "Account A: 0 (uncommitted)"
+    },
+    "crash": {
+      "short": "Crash",
+      "title": "The app crashes before step 2",
+      "body": "The credit to account B never arrives: the app died half-way through the transfer.",
+      "changed": "Account B: unchanged"
+    },
+    "lostMoney": {
+      "short": "Lost",
+      "title": "The money has vanished",
+      "body": "A shows 0 and B shows 100: only 100 of the 200 is left. Nobody has the missing money and nothing records it.",
+      "changed": "Total: 100"
+    },
+    "rollback": {
+      "short": "Rollback",
+      "title": "ROLLBACK: undo it all",
+      "body": "The database notices the transaction never committed and undoes the debit. A is back to 100.",
+      "changed": "Total: 200"
+    },
+    "whyTx": {
+      "short": "Why",
+      "title": "Atomicity: all or nothing",
+      "body": "A transaction makes a group of changes succeed together or not at all, so a crash can never leave half a transfer behind.",
+      "changed": "Nothing lost"
+    },
+    "whyNoTx": {
+      "short": "Why",
+      "title": "Without atomicity, crashes corrupt data",
+      "body": "Any failure between two related changes can leave the data inconsistent. Group related changes in a transaction.",
+      "changed": "Money lost"
+    }
+  }
+}
