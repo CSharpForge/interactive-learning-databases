@@ -3,6 +3,7 @@ import { btree, indexScan, normalization } from './finding'
 import { consistency, model, rowColumn } from './models'
 import { backups, pooling, schema } from './operating'
 import { concurrency, transfer, wal } from './transactions'
+import { deadlock, isolation, nPlusOne, sqlInjection } from './more'
 
 export { TOPIC } from './topic'
 
@@ -11,6 +12,7 @@ export const chapters: Chapter[] = [
   { id: 'transactions', lessons: [transfer, concurrency, wal] },
   { id: 'choosing', lessons: [model, consistency, rowColumn] },
   { id: 'operating', lessons: [pooling, backups, schema] },
+  { id: 'more', lessons: [isolation, deadlock, nPlusOne, sqlInjection] },
 ]
 
 export interface NumberedLesson extends Lesson {

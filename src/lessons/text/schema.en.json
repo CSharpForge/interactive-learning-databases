@@ -78,5 +78,23 @@
       "body": "Most jobs miss their goals. Try one change at a time and watch the three jobs react.",
       "changed": "Goals met: {{pass}} of 3"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "No design wins every job",
+      "body": "Checkout, search and reporting pull in different directions. That is why large systems often keep several stores, each shaped for one job."
+    },
+    "b": {
+      "title": "Measure, do not guess",
+      "body": "In PostgreSQL, EXPLAIN (ANALYZE) shows the real plan and timings. Optimise the jobs that miss their goals and re-measure."
+    }
+  },
+  "quiz": {
+    "q": "Which workload suits a column store best?",
+    "a": "Reports that scan a few columns over millions of rows",
+    "b": "Checkout updating single rows all day",
+    "c": "Both equally",
+    "answer": "a",
+    "why": "Column stores excel at scanning a few columns in bulk. Many small single-row writes are their weak point."
   }
 }

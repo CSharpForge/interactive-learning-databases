@@ -6,7 +6,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Topic: databases. Live at https://databases.visualizedalgorithms.org. Route topic id: `databases`.
 - Accent color: pink (`--accent` in `src/styles/tokens.css`, light + dark values).
 - Languages: English (source) and Arabic (RTL). The Arabic should be reviewed by a native speaker.
-- 12 lessons in 4 chapters (see `src/lessons/index.ts`):
+- 16 lessons in 5 chapters (see `src/lessons/index.ts`):
   1. Finding data: index vs scan (rows select + index toggle), the B-tree (rows select, stack scene), normalization (toggle).
   2. Transactions: all-or-nothing transfer (toggle), two people one seat (locking select), the write-ahead log (toggle).
   3. Choosing a database: tables vs documents (select), consistency vs availability (select), row vs column store (select).

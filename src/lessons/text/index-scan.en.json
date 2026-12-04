@@ -70,5 +70,23 @@
       "body": "An index must be kept up to date on every write and takes disk space. Add one for columns you search by often.",
       "changed": "Reads faster, writes a bit slower"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The planner decides",
+      "body": "A database does not always use an index. When a query matches a large share of a table, reading it sequentially can be cheaper. EXPLAIN shows the plan the planner chose."
+    },
+    "b": {
+      "title": "Indexes have a price",
+      "body": "Every index takes space and must be updated on each insert, update and delete that touches its columns. Index what you filter or join on, not every column."
+    }
+  },
+  "quiz": {
+    "q": "A query matches 60% of a big table. Which plan is usually cheaper?",
+    "a": "A sequential scan of the whole table",
+    "b": "One index lookup per matching row",
+    "c": "Both cost the same",
+    "answer": "a",
+    "why": "Jumping around for most of the rows costs more than one straight pass, so the planner often skips the index for such queries."
   }
 }

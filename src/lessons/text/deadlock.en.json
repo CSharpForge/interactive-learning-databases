@@ -1,0 +1,76 @@
+{
+  "title": "Deadlocks",
+  "body": "Two transactions can each hold something the other needs. See how the database breaks the tie, and how to avoid it.",
+  "notice": "Locking rows in the same order means nobody ever waits in a circle.",
+  "controls": {
+    "order": {
+      "label": "Order of locking",
+      "options": {
+        "opposite": "Opposite orders",
+        "same": "The same order"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Two transactions need two rows",
+      "body": "Alice needs rows A and B, and so does Bob. Each transaction locks a row before changing it and keeps the lock until it finishes.",
+      "changed": "Locks held: 0"
+    },
+    "lock": {
+      "short": "Lock",
+      "title": "Each takes a first lock",
+      "body": "Each transaction takes the first lock it needs. Alice holds row A. Bob holds whichever row he needed first.",
+      "changed": "First locks taken"
+    },
+    "wait": {
+      "short": "Wait",
+      "title": "Bob has to wait",
+      "body": "Bob wants A first too, but Alice holds it, so he waits. Waiting is normal and safe.",
+      "changed": "Waiting: 1"
+    },
+    "proceed": {
+      "short": "Done",
+      "title": "Alice finishes, then Bob goes",
+      "body": "Alice takes B, commits and releases both locks. Then Bob gets A and carries on. Nobody was stuck.",
+      "changed": "Aborted: 0"
+    },
+    "wait1": {
+      "short": "Wait",
+      "title": "Alice needs B, held by Bob",
+      "body": "Alice's next step needs row B, which Bob holds, so she waits for him.",
+      "changed": "Waiting: 1"
+    },
+    "deadlock": {
+      "short": "Stuck",
+      "title": "Bob needs A, held by Alice",
+      "body": "Bob's next step needs row A, which Alice holds. Each waits for the other and neither can ever continue. That is a deadlock.",
+      "changed": "Waiting: 2 (stuck)"
+    },
+    "detected": {
+      "short": "Resolved",
+      "title": "The database breaks the tie",
+      "body": "After a short wait the database looks for a cycle of waiting transactions. PostgreSQL checks after deadlock_timeout, one second by default. It aborts one transaction and the other continues. The aborted one must be retried.",
+      "changed": "Aborted: 1"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Detect, abort, retry",
+      "body": "PostgreSQL automatically detects deadlock situations and resolves them by aborting one of the transactions, so the others can complete. Which one it aborts is hard to predict, so the application should be ready to retry."
+    },
+    "b": {
+      "title": "Prevention beats cure",
+      "body": "Lock rows in a consistent order, keep transactions short, and avoid waiting on users or slow calls while holding locks."
+    }
+  },
+  "quiz": {
+    "q": "What most reliably prevents this kind of deadlock?",
+    "a": "Always locking rows in the same order",
+    "b": "Adding more memory",
+    "c": "Turning locking off",
+    "answer": "a",
+    "why": "If everyone takes locks in the same order, a waiting cycle cannot form."
+  }
+}

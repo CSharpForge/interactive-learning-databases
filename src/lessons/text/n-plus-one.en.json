@@ -1,0 +1,69 @@
+{
+  "title": "The N+1 query problem",
+  "body": "Loading a list and then each item's details one by one makes many tiny queries. See why that gets slower with every row.",
+  "notice": "The database is not slow: the app is chatty. Each query pays a network round trip.",
+  "controls": {
+    "items": {
+      "label": "Posts on the page"
+    },
+    "fixed": {
+      "label": "Fetch authors with a JOIN"
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Page",
+      "title": "Show {{items}} posts with their authors",
+      "body": "A page needs a list of posts and the author name for each one.",
+      "changed": "Posts: {{items}}"
+    },
+    "list": {
+      "short": "Query 1",
+      "title": "One query for the list",
+      "body": "The app asks for the {{items}} posts. One query, about {{rt}} ms.",
+      "changed": "Queries: 1"
+    },
+    "loop": {
+      "short": "N more",
+      "title": "Then one query per post",
+      "body": "For each post the app asks for its author: {{items}} more queries, each its own round trip. In total {{queries}} queries.",
+      "changed": "Queries: {{queries}}"
+    },
+    "cost": {
+      "short": "Cost",
+      "title": "The cost grows with every row",
+      "body": "{{queries}} round trips take about {{slow}} ms. Show twice as many posts and the time roughly doubles, even though every single query is fast.",
+      "changed": "Time: {{slow}} ms"
+    },
+    "join": {
+      "short": "JOIN",
+      "title": "One query with a JOIN",
+      "body": "The app asks for the posts and their authors together in a single query (or in two batched queries).",
+      "changed": "Queries: 1"
+    },
+    "fixedResult": {
+      "short": "Fixed",
+      "title": "One round trip, whatever the size",
+      "body": "About {{join}} ms however many posts the page shows. ORMs can hide N+1 queries, so check how many queries a page really runs.",
+      "changed": "Time: {{join}} ms"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Why it hides well",
+      "body": "Each query is fast and correct, so nothing looks wrong with one post. The cost only appears with many rows, and object-relational mappers can generate the extra queries invisibly through lazy loading."
+    },
+    "b": {
+      "title": "Ways to fix it",
+      "body": "Fetch related rows with a JOIN, or with a second batched query using WHERE id IN (…). Watch the number of queries per page in logs or tracing, not only their duration."
+    }
+  },
+  "quiz": {
+    "q": "A page lists 100 posts and runs one query per author. About how many queries is that?",
+    "a": "101",
+    "b": "2",
+    "c": "100 in parallel, so only one",
+    "answer": "a",
+    "why": "One query for the list plus one per post: N + 1 = 101 round trips."
+  }
+}

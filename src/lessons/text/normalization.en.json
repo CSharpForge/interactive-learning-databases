@@ -56,5 +56,23 @@
       "body": "Normalizing avoids update mistakes. The cost is joining tables when you read, which is the trade-off later lessons explore.",
       "changed": "Simple updates"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The normal forms",
+      "body": "The usual ladder is first normal form (atomic values), then second and third (no dependence on part of the key or on non-key columns). Microsoft's normalization primer walks through each step."
+    },
+    "b": {
+      "title": "Denormalise on purpose",
+      "body": "Reporting and read-heavy systems sometimes copy data deliberately to avoid joins. Normalise first, and duplicate only where measured need justifies it."
+    }
+  },
+  "quiz": {
+    "q": "Alice's address is copied into three order rows and an update fails after two. What problem is this?",
+    "a": "An update anomaly: the copies now disagree",
+    "b": "An index problem",
+    "c": "A deadlock",
+    "answer": "a",
+    "why": "Storing one fact in several places means every change must reach every copy. Miss one and the data contradicts itself."
   }
 }

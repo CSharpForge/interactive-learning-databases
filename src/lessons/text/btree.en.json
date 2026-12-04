@@ -1,7 +1,7 @@
 {
   "title": "Inside an index: the B-tree",
   "body": "Indexes are usually B-trees: shallow, wide trees. See how few steps it takes to find a row, even among a billion.",
-  "notice": "A billion rows need only five levels. Each level is one disk read.",
+  "notice": "A billion rows need only five levels. Each level is at most one disk read, and the top levels usually sit in memory already.",
   "controls": {
     "rows": {
       "label": "Rows in the table",
@@ -43,5 +43,23 @@
       "body": "Every time the table grows a hundredfold the tree gains one level. {{rowsFmt}} rows cost just {{levels}} reads.",
       "changed": "{{levels}} reads for {{rowsFmt}} rows"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Usually a B+ tree variant",
+      "body": "Database indexes are usually B-tree variants where the leaves hold the entries, kept in sorted order so range queries are cheap too. PostgreSQL's documentation describes the index as a tree of pages."
+    },
+    "b": {
+      "title": "The top is already in memory",
+      "body": "Every lookup passes through the root and upper levels, so those pages stay cached. In practice only the bottom level or two need the disk, which keeps lookups fast."
+    }
+  },
+  "quiz": {
+    "q": "A table grows 100 times bigger and each page holds about 100 keys. How many levels does the tree gain?",
+    "a": "One",
+    "b": "About 100",
+    "c": "Ten",
+    "answer": "a",
+    "why": "Each level multiplies the reach by about 100, so a hundredfold larger table needs just one more level."
   }
 }

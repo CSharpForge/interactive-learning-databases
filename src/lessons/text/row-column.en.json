@@ -60,5 +60,23 @@
       "body": "Column stores shine on reports that scan a few columns over millions of rows, but updating single rows is slower.",
       "changed": "Good for: reports"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Compression and scans",
+      "body": "Values in one column look alike, so column stores compress well and scan quickly. Apache Parquet is a widely used open columnar file format built on these ideas."
+    },
+    "b": {
+      "title": "Hybrids are common",
+      "body": "Many systems keep a row store for transactions and copy data into a column store for analytics. The C-Store paper describes the research design behind modern columnar databases."
+    }
+  },
+  "quiz": {
+    "q": "Which layout reads less data for AVG(price) over a million rows with four columns?",
+    "a": "A column store",
+    "b": "A row store",
+    "c": "They read the same",
+    "answer": "a",
+    "why": "The column store reads only the price column, about a quarter of the data. The row store must read every column of every row."
   }
 }

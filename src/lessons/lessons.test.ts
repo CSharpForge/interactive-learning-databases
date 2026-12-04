@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import i18n from '../i18n'
 import type { Lesson, Params, Step } from '../story/types'
 import { chapters, lessons } from './index'
+import { SOURCES } from './sources'
+import { JOIN_MS, ROUND_TRIP_MS, TOTAL_USERS } from './more'
 
 function combos(l: Lesson): Params[] {
   let out: Params[] = [{ ...l.defaults }]
@@ -16,11 +18,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 12 lessons in 4 chapters', () => {
+  it('has unique ids, sequential numbers and 16 lessons in 5 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(12)
-    expect(chapters).toHaveLength(4)
+    expect(lessons).toHaveLength(16)
+    expect(chapters).toHaveLength(5)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -150,5 +152,60 @@ describe('what the lessons teach', () => {
     expect(story('schema', { index: true, normalized: true, store: 'column' }).at(-1)!.key).toBe('verdictPerfect')
     expect(story('schema', { index: true, normalized: true, store: 'row' }).at(-1)!.key).toBe('verdictClose')
     expect(story('schema', { index: false, normalized: false, store: 'row' }).at(-1)!.key).toBe('verdictBad')
+  })
+})
+
+describe('lesson depth', () => {
+  it.each(lessons.map((l) => [l.id] as const))('%s has notes, a quiz and official sources', (id) => {
+    for (const lng of ['en', 'ar']) {
+      const deeper = i18n.getResource(lng, 'translation', `lessons.${id}.deeper`) as Record<string, { title: string; body: string }>
+      expect(Object.keys(deeper ?? {}).length, `${lng} deeper`).toBeGreaterThanOrEqual(2)
+      const quiz = i18n.getResource(lng, 'translation', `lessons.${id}.quiz`) as Record<string, string>
+      for (const f of ['q', 'a', 'b', 'c', 'answer', 'why']) expect(quiz?.[f]?.trim(), `${lng} quiz.${f}`).toBeTruthy()
+      expect(['a', 'b', 'c']).toContain(quiz.answer)
+    }
+    const en = i18n.getResource('en', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    const ar = i18n.getResource('ar', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    expect(ar.answer, 'same answer in every language').toBe(en.answer)
+    const sources = SOURCES[id] ?? []
+    expect(sources.length).toBeGreaterThanOrEqual(1)
+    for (const s of sources) expect(s.url).toMatch(/^https:\/\//)
+  })
+})
+
+
+
+
+
+describe('new lesson outcomes', () => {
+  const story = (id: string, p: Params) => lessons.find((l) => l.id === id)!.story(p)
+  const metric = (s: Step, id: string) => s.metrics.find((x) => x.id === id)!.n
+
+  it('Read Committed sees the change on the second read, Repeatable Read does not', () => {
+    const last = (level: string) => story('isolation', { level }).find((s) => s.key === 'changed' || s.key === 'snapshot')!
+    expect(metric(last('committed'), 'secondRead')).toBe(12)
+    expect(metric(last('repeatable'), 'secondRead')).toBe(10)
+    expect(metric(last('repeatable'), 'firstRead')).toBe(10)
+  })
+
+  it('opposite lock orders deadlock and abort one, the same order never does', () => {
+    const peak = (order: string, id: string) => Math.max(...story('deadlock', { order }).map((s) => metric(s, id) ?? 0))
+    expect(peak('opposite', 'waitingTx')).toBe(2)
+    expect(peak('opposite', 'abortedTx')).toBe(1)
+    expect(peak('same', 'waitingTx')).toBe(1)
+    expect(peak('same', 'abortedTx')).toBe(0)
+  })
+
+  it('N+1 grows with the page size, a JOIN does not', () => {
+    const time = (items: number, fixed: boolean) => metric(story('n-plus-one', { items, fixed }).at(-1)!, 'time')
+    expect(time(50, false)).toBe(51 * ROUND_TRIP_MS)
+    expect(time(5, false)).toBeLessThan(time(50, false)!)
+    expect(time(5, true)).toBe(JOIN_MS)
+    expect(time(50, true)).toBe(JOIN_MS)
+  })
+
+  it('injection returns every user, a parameterised query returns none', () => {
+    expect(metric(story('sql-injection', { safe: false }).find((s) => s.key === 'leak')!, 'rowsReturned')).toBe(TOTAL_USERS)
+    expect(metric(story('sql-injection', { safe: true }).at(-1)!, 'rowsReturned')).toBe(0)
   })
 })

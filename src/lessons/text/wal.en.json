@@ -23,7 +23,7 @@
     "logged": {
       "short": "Log",
       "title": "First, write it to the log",
-      "body": "Before answering, the database appends 'x = 2' to a log on disk. Appending is quick: a single sequential write.",
+      "body": "Before answering, the database appends 'x = 2' to a log on disk and forces it to permanent storage (fsync). Appending is quick: a single sequential write.",
       "changed": "Log: x = 2"
     },
     "ackWal": {
@@ -74,5 +74,23 @@
       "body": "Skipping the log is faster, but a crash can lose acknowledged writes. Use it only for data you can recreate.",
       "changed": "Fast, but risky"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The flush is the point",
+      "body": "A log record only counts as durable once it has been flushed to permanent storage (fsync). PostgreSQL's WAL documentation describes logging changes before data pages are written, and its reliability chapter explains how disk caches can undermine the promise."
+    },
+    "b": {
+      "title": "One log, many uses",
+      "body": "The same log drives crash recovery, replication to other servers and point-in-time recovery. That is why it is called the heart of many databases."
+    }
+  },
+  "quiz": {
+    "q": "Why is appending to a log quick?",
+    "a": "It is one sequential write rather than many scattered ones",
+    "b": "The log lives only in memory",
+    "c": "Logs are never flushed",
+    "answer": "a",
+    "why": "Writing in order is much cheaper than updating many places across the data files, so the database logs first and updates data files later."
   }
 }

@@ -56,5 +56,23 @@
       "body": "Any failure between two related changes can leave the data inconsistent. Group related changes in a transaction.",
       "changed": "Money lost"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The A in ACID",
+      "body": "ACID stands for atomicity, consistency, isolation and durability. This lesson shows atomicity; the lessons on concurrency and the write-ahead log cover isolation and durability."
+    },
+    "b": {
+      "title": "Keep transactions short",
+      "body": "A transaction holds locks and resources until it ends. Keep it short, and do not wait for a user or a slow network call in the middle of one."
+    }
+  },
+  "quiz": {
+    "q": "The app crashes after the debit but before COMMIT. What happens to the debit?",
+    "a": "It is rolled back",
+    "b": "It stays, so money is lost",
+    "c": "The credit is applied automatically",
+    "answer": "a",
+    "why": "Uncommitted work of a lost connection is undone, so the transfer either fully happens or does not happen at all."
   }
 }

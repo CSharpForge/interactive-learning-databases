@@ -60,5 +60,23 @@
       "body": "Documents suit data read as a whole, such as a profile or a product page. Duplicated data makes changes harder.",
       "changed": "Duplication on write"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "It is not either-or",
+      "body": "Relational databases can store JSON, and document databases can reference other documents. The real question is which access pattern dominates your application."
+    },
+    "b": {
+      "title": "Model for the queries",
+      "body": "MongoDB's data modelling guidance is to shape data around how the application reads it: embed what is read together and reference what changes independently."
+    }
+  },
+  "quiz": {
+    "q": "A product page is always read as a whole and rarely edited. Which model fits well?",
+    "a": "A document that holds everything together",
+    "b": "Many normalised tables joined on every read",
+    "c": "Neither works",
+    "answer": "a",
+    "why": "Reading one self-contained document is fast, and rare edits make the duplication cost small."
   }
 }

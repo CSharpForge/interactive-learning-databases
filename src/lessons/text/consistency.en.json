@@ -57,7 +57,7 @@
     "healAp": {
       "short": "Healed",
       "title": "The split heals, nodes reconcile",
-      "body": "The nodes compare notes and settle on version 2. The data is eventually consistent.",
+      "body": "The nodes compare notes and settle on version 2, here because it is the newest. The data is eventually consistent. (A rule like 'newest wins' can silently discard a competing write.)",
       "changed": "Nodes agree again"
     },
     "whyCp": {
@@ -72,5 +72,23 @@
       "body": "Choose it for feeds, carts and counters, where being up matters more than being exactly current.",
       "changed": "Always up, eventually correct"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "What CAP really says",
+      "body": "Eric Brewer's later article stresses that you choose between consistency and availability only while a partition is happening. The rest of the time you can have both, and the choice can differ per operation."
+    },
+    "b": {
+      "title": "Reconciling is not free",
+      "body": "Eventual consistency needs a conflict rule. Last write wins is simple but can silently discard a write. Dynamo-style stores can keep both versions and let the application merge them."
+    }
+  },
+  "quiz": {
+    "q": "During a network partition, what does a consistency-first (CP) system do?",
+    "a": "Keeps accepting writes on every side",
+    "b": "Refuses some requests so the data stays correct",
+    "c": "Deletes the isolated node",
+    "answer": "b",
+    "why": "It would rather return an error than risk two nodes holding different answers."
   }
 }

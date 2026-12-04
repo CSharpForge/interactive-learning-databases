@@ -15,6 +15,7 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   b: { icon: 'card', hue: 'peach' },
   user1: { icon: 'laptop', hue: 'violet' },
   user2: { icon: 'laptop', hue: 'butter' },
+  client: { icon: 'laptop', hue: 'violet' },
 }
 
 /** A route scene: node ids in order, a status per node, where the marker is, and what it carries. */

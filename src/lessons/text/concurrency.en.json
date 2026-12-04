@@ -66,5 +66,23 @@
       "body": "Locks, or equivalent techniques, make concurrent transactions behave as if they ran one at a time. It costs some waiting.",
       "changed": "Correct, with a little waiting"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Locks are one of several tools",
+      "body": "The same safety can come from an atomic UPDATE seats = seats - 1 WHERE seats > 0, from SELECT … FOR UPDATE, or from a stricter isolation level. PostgreSQL documents these in its explicit locking and isolation chapters."
+    },
+    "b": {
+      "title": "The default is not serializable",
+      "body": "PostgreSQL's default isolation level is Read Committed, which does not prevent this race by itself. You choose the guard that fits the case."
+    }
+  },
+  "quiz": {
+    "q": "Which statement books the last seat safely without a separate read first?",
+    "a": "UPDATE flights SET seats = seats - 1 WHERE seats > 0",
+    "b": "Read the count in code, then UPDATE it",
+    "c": "INSERT the booking twice",
+    "answer": "a",
+    "why": "The check and the change happen in one atomic statement, so two bookings cannot both pass the check."
   }
 }

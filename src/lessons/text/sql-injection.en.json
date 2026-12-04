@@ -1,0 +1,66 @@
+{
+  "title": "SQL injection",
+  "body": "If user input is glued into SQL text, it can change the query itself. See what one crafted input does, and the fix.",
+  "notice": "The input is identical in both runs. Only how the query is built differs.",
+  "controls": {
+    "safe": {
+      "label": "Use a parameterised query"
+    }
+  },
+  "steps": {
+    "input": {
+      "short": "Input",
+      "title": "A visitor types something odd",
+      "body": "A login form asks for a name. Instead of a name, the visitor types: x' OR '1'='1",
+      "changed": "Input: x' OR '1'='1"
+    },
+    "concat": {
+      "short": "Glued",
+      "title": "The app glues it into the SQL",
+      "body": "The app builds the text WHERE name = 'x' OR '1'='1'. The quote in the input ended the string early and the rest became part of the query. The condition is now always true.",
+      "changed": "Query text changed"
+    },
+    "leak": {
+      "short": "Leak",
+      "title": "Every row comes back",
+      "body": "The database obeys the query it was given and returns all {{total}} users. The same trick can read other tables or change data.",
+      "changed": "Rows returned: {{total}}"
+    },
+    "whyLeak": {
+      "short": "Lesson",
+      "title": "Input became code",
+      "body": "Mixing data and SQL in one string lets an attacker write part of the query. Escaping by hand is fragile.",
+      "changed": "Attacker shapes the query"
+    },
+    "param": {
+      "short": "Separate",
+      "title": "Query and value travel separately",
+      "body": "With a parameterised query the SQL is WHERE name = $1, and the visitor's text travels as a value. The database never parses it as SQL.",
+      "changed": "Query text unchanged"
+    },
+    "safeResult": {
+      "short": "Safe",
+      "title": "Treated as an ordinary name",
+      "body": "No user has that odd name, so zero rows come back. The quote characters meant nothing special.",
+      "changed": "Rows returned: 0"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "The primary defence",
+      "body": "The OWASP cheat sheet lists parameterised queries (prepared statements) as the primary defence against SQL injection, ahead of allow-list input validation. Escaping by hand is strongly discouraged."
+    },
+    "b": {
+      "title": "Limit the damage too",
+      "body": "Give the application's database account only the permissions it needs, so a successful injection can do less. Defence in depth beats relying on one fix."
+    }
+  },
+  "quiz": {
+    "q": "What is the primary defence against SQL injection?",
+    "a": "Parameterised queries (prepared statements)",
+    "b": "Hiding the login page",
+    "c": "Longer passwords",
+    "answer": "a",
+    "why": "Keeping the query text and the user's values separate means input can never become part of the SQL."
+  }
+}

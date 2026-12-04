@@ -20,7 +20,7 @@
   "home": {
     "eyebrow": "Interactive course",
     "title": "How databases really work",
-    "sub": "Twelve short, visual lessons. See how queries find rows, how transactions survive crashes and how data is stored, and change a setting to watch the trade-offs.",
+    "sub": "Sixteen short, visual lessons. See how queries find rows, how transactions survive crashes and how data is stored, and change a setting to watch the trade-offs.",
     "start": "Start with lesson 1",
     "continue": "Continue: {{title}}",
     "progress": "{{done}} of {{total}} lessons completed",
@@ -103,7 +103,13 @@
     "checkoutMs": "Checkout",
     "searchMs": "Search",
     "reportS": "Report",
-    "passing": "Goals met"
+    "passing": "Goals met",
+    "firstRead": "First read",
+    "secondRead": "Second read",
+    "waitingTx": "Waiting",
+    "abortedTx": "Aborted",
+    "queries": "Queries",
+    "rowsReturned": "Rows returned"
   },
   "units": {
     "none": "—",
@@ -221,7 +227,29 @@
     "at1359": "13:59",
     "ms": "{{n}} ms",
     "secs": "{{n}} s",
-    "waiting": "waiting"
+    "waiting": "waiting",
+    "txOpen": "transaction open",
+    "price10": "price 10",
+    "price12": "price 12",
+    "saw10": "saw 10",
+    "saw12": "saw 12",
+    "committed": "committed",
+    "needsAB": "needs A, B",
+    "needsBA": "needs B, A",
+    "holdsA": "holds A",
+    "holdsB": "holds B",
+    "holdsA2": "wants A",
+    "idle": "idle",
+    "done": "done",
+    "proceeds": "continues",
+    "aborted": "aborted",
+    "oneQuery": "1 query",
+    "queries": "{{n}} queries",
+    "oddInput": "x' OR '1'='1",
+    "separate": "value kept apart",
+    "glued": "text glued in",
+    "noMatch": "no match",
+    "allRows": "all rows"
   },
   "chapters": {
     "finding": {
@@ -239,6 +267,21 @@
     "operating": {
       "title": "Running a database",
       "blurb": "Connection pools, backups that can rewind time, and a sandbox to design a schema."
+    },
+    "more": {
+      "title": "Going further",
+      "blurb": "What a transaction can see, how deadlocks form and clear, why many small queries are slow, and how SQL injection works."
     }
+  },
+  "deeper": {
+    "heading": "Go deeper",
+    "sources": "Checked against",
+    "newTab": "opens in a new tab"
+  },
+  "quiz": {
+    "heading": "Check yourself",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "again": "Try again"
   }
 }

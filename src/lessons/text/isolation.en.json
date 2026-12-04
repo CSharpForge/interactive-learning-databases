@@ -1,0 +1,76 @@
+{
+  "title": "What can a transaction see?",
+  "body": "Alice reads a price twice while Bob changes it in between. Compare two isolation levels.",
+  "notice": "Under Read Committed each query sees the latest committed data, so Alice's two reads can disagree. Repeatable Read gives her one consistent snapshot.",
+  "controls": {
+    "level": {
+      "label": "Isolation level",
+      "options": {
+        "committed": "Read Committed (PostgreSQL default)",
+        "repeatable": "Repeatable Read"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Alice opens a transaction",
+      "body": "The price of an item is 10. Alice starts a transaction that will read it twice while preparing an invoice.",
+      "changed": "Price: 10"
+    },
+    "read1": {
+      "short": "Read 1",
+      "title": "First read: 10",
+      "body": "Alice's first query sees 10.",
+      "changed": "Alice's first read: 10"
+    },
+    "update": {
+      "short": "Change",
+      "title": "Bob changes the price",
+      "body": "Meanwhile Bob updates the price to 12 and commits. His change is permanent now, while Alice's transaction is still open.",
+      "changed": "Price: 12 (committed)"
+    },
+    "changed": {
+      "short": "Read 2",
+      "title": "Second read: 12",
+      "body": "At Read Committed every query sees the data committed when that query starts. Alice's second read shows 12: the same query gave two answers inside one transaction. This is a non-repeatable read.",
+      "changed": "Alice's second read: 12"
+    },
+    "snapshot": {
+      "short": "Read 2",
+      "title": "Second read: still 10",
+      "body": "At Repeatable Read Alice's transaction works from a snapshot taken at its first query, so Bob's committed change is invisible to her. Both reads agree.",
+      "changed": "Alice's second read: 10"
+    },
+    "whyChanged": {
+      "short": "Lesson",
+      "title": "Fine for most work, wrong for some",
+      "body": "Read Committed is a good default. If a calculation needs one stable view of the data, use a stronger level or lock the rows it depends on.",
+      "changed": "Reads can change"
+    },
+    "whySnapshot": {
+      "short": "Lesson",
+      "title": "A stable view, with a catch",
+      "body": "A stable snapshot keeps reports consistent. The catch: an update that conflicts with a concurrent change can fail and must be retried.",
+      "changed": "Reads stay the same"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Three classic anomalies",
+      "body": "PostgreSQL's documentation lists the phenomena isolation levels prevent: a dirty read (seeing uncommitted data), a nonrepeatable read (re-reading changed data) and a phantom read (a query returning a different set of rows). Stronger levels prevent more of them."
+    },
+    "b": {
+      "title": "Higher levels cost retries",
+      "body": "Repeatable Read and Serializable can abort a transaction that conflicts with a concurrent one. Applications must be ready to retry."
+    }
+  },
+  "quiz": {
+    "q": "Alice reads the same row twice in one transaction and gets different values. Which anomaly is this?",
+    "a": "A non-repeatable read",
+    "b": "A deadlock",
+    "c": "A lost index",
+    "answer": "a",
+    "why": "Another transaction committed a change between her two reads. Repeatable Read prevents it by using one snapshot."
+  }
+}

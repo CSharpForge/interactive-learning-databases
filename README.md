@@ -1,6 +1,6 @@
 # Databases, interactive
 
-Twelve short, visual lessons on how databases work, in English and Arabic. See how indexes and
+Sixteen short, visual lessons on how databases work, in English and Arabic. See how indexes and
 B-trees find a row, how transactions and logs survive crashes, how data models and storage
 layouts trade off, and change a setting (index, locking, replication choice, backups...) to watch it.
 

@@ -60,5 +60,23 @@
       "body": "Point-in-time recovery shrinks the loss to minutes. Also test restores regularly: an untested backup is only a hope.",
       "changed": "Recovery point: 13:59"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Two numbers to agree on",
+      "body": "The recovery point objective (RPO) is how much data you can afford to lose. The recovery time objective (RTO) is how long you can afford to be down. Nightly backups mean an RPO of up to a day; archiving the write-ahead log can bring it down to minutes."
+    },
+    "b": {
+      "title": "A backup is proven by a restore",
+      "body": "Google's SRE book on data integrity stresses regularly testing restores. A backup you have never restored is a hope, not a plan."
+    }
+  },
+  "quiz": {
+    "q": "Replicas copy every change within seconds. Do they protect you from an accidental DELETE?",
+    "a": "Yes, they keep an older copy",
+    "b": "No: the delete is copied to them too",
+    "c": "Only if the replica is in another country",
+    "answer": "b",
+    "why": "A replica faithfully copies mistakes. Backups plus archived logs are what let you go back to the moment before."
   }
 }

@@ -59,5 +59,23 @@
       "body": "A pool avoids the setup cost and protects the database from too many connections. Nearly every production app uses one.",
       "changed": "Pool your connections"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Smaller than you think",
+      "body": "The HikariCP pool-sizing guide gives a starting formula of roughly (cores × 2) plus the number of disks, and explains that a bigger pool often makes things slower. Start small and measure."
+    },
+    "b": {
+      "title": "Poolers exist",
+      "body": "PgBouncer is a lightweight pooler placed in front of PostgreSQL. PostgreSQL's max_connections defaults to 100 and every connection uses memory, so unlimited clients cannot each hold one."
+    }
+  },
+  "quiz": {
+    "q": "Why can a much bigger connection pool make a database slower?",
+    "a": "More concurrent work competes for CPU, memory and locks",
+    "b": "Connections expire faster",
+    "c": "Pools forbid indexes",
+    "answer": "a",
+    "why": "The database has finite cores and memory. Past a point extra concurrent queries just queue up inside it and add contention."
   }
 }
