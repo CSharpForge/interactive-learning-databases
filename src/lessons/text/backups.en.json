@@ -62,13 +62,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Snapshot, then replay the log",
+      "body": "Designing Data-Intensive Applications (chapter 5) describes the same two moves for setting up a new replica: copy a consistent snapshot, then replay the log of every change made since that snapshot. Point-in-time recovery is that idea pointed at the past: replay the log only up to the moment before the mistake."
+    },
     "a": {
       "title": "Two numbers to agree on",
       "body": "The recovery point objective (RPO) is how much data you can afford to lose. The recovery time objective (RTO) is how long you can afford to be down. Nightly backups mean an RPO of up to a day; archiving the write-ahead log can bring it down to minutes."
     },
     "b": {
       "title": "A backup is proven by a restore",
-      "body": "Google's SRE book on data integrity stresses regularly testing restores. A backup you have never restored is a hope, not a plan."
+      "body": "Test restores regularly, on a schedule. A backup you have never restored is a hope, not a plan."
     }
   },
   "quiz": {

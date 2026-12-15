@@ -62,6 +62,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Locality against relationships",
+      "body": "Designing Data-Intensive Applications (chapter 2) weighs the two models: a document gives locality (the whole thing in one read) and a flexible shape, while tables handle many-to-one and many-to-many relationships with joins. If your data is a tree of one-to-many parts usually loaded together, documents fit; if it is full of links between records, tables do."
+    },
     "a": {
       "title": "It is not either-or",
       "body": "Relational databases can store JSON, and document databases can reference other documents. The real question is which access pattern dominates your application."

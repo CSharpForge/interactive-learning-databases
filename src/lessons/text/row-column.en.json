@@ -62,13 +62,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Two kinds of work, two kinds of store",
+      "body": "Designing Data-Intensive Applications (chapter 3) separates transaction processing, which reads and writes a few rows by key, from analytics, which scans many rows but few columns. Companies often copy data from their transaction databases into a separate data warehouse for analytics, and warehouses are often stored column by column."
+    },
     "a": {
       "title": "Compression and scans",
       "body": "Values in one column look alike, so column stores compress well and scan quickly. Apache Parquet is a widely used open columnar file format built on these ideas."
-    },
-    "b": {
-      "title": "Hybrids are common",
-      "body": "Many systems keep a row store for transactions and copy data into a column store for analytics. The C-Store paper describes the research design behind modern columnar databases."
     }
   },
   "quiz": {

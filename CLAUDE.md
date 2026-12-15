@@ -18,3 +18,6 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Lint is ESLint on purpose: `oxlint` crashes on CPUs without AVX2. TypeScript is pinned to 6.0.x
   because typescript-eslint does not support 7 yet.
 - Deploy: see the runbook in `../CLAUDE.md` (container `ila-databases` on 192.168.0.200 behind NPM).
+
+## Books
+Lessons are based on: Designing Data-Intensive Applications (Kleppmann), Database Internals (Petrov). See `src/lessons/sources.ts` and the parent CLAUDE.md, "Books first".

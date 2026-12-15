@@ -76,9 +76,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A redo log for crashes",
+      "body": "Database Internals (chapter 5) describes the write-ahead log as an append-only log on disk that the database uses to redo committed changes after a crash. Designing Data-Intensive Applications (chapter 3) explains why B-trees need one: they overwrite pages in place, and a crash in the middle of that would otherwise leave the tree corrupted."
+    },
     "a": {
       "title": "The flush is the point",
-      "body": "A log record only counts as durable once it has been flushed to permanent storage (fsync). PostgreSQL's WAL documentation describes logging changes before data pages are written, and its reliability chapter explains how disk caches can undermine the promise."
+      "body": "A log record only counts as durable once it has been flushed to permanent storage (fsync). PostgreSQL's WAL documentation describes logging changes before the data pages they describe are written."
     },
     "b": {
       "title": "One log, many uses",

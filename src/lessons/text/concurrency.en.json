@@ -68,9 +68,9 @@
     }
   },
   "deeper": {
-    "a": {
-      "title": "Locks are one of several tools",
-      "body": "The same safety can come from an atomic UPDATE seats = seats - 1 WHERE seats > 0, from SELECT … FOR UPDATE, or from a stricter isolation level. PostgreSQL documents these in its explicit locking and isolation chapters."
+    "book": {
+      "title": "Four ways to stop a lost update",
+      "body": "Designing Data-Intensive Applications (chapter 7) names this race a lost update and lists the fixes: an atomic write such as UPDATE … SET seats = seats - 1, an explicit lock with SELECT … FOR UPDATE, letting the database detect the lost update and abort one transaction, or compare-and-set (write only if the value is still what you read)."
     },
     "b": {
       "title": "The default is not serializable",

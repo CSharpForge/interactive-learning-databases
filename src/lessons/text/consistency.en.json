@@ -74,13 +74,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "\"Pick two of three\" is misleading",
+      "body": "Designing Data-Intensive Applications (chapter 9) calls the popular \"pick two of three\" reading of CAP misleading: network partitions are not something you choose, so the real choice is what to do while one lasts. It prefers the precise term linearizability for the C, and notes that CAP says nothing about slow networks or crashed nodes."
+    },
     "a": {
       "title": "What CAP really says",
       "body": "Eric Brewer's later article stresses that you choose between consistency and availability only while a partition is happening. The rest of the time you can have both, and the choice can differ per operation."
     },
     "b": {
       "title": "Reconciling is not free",
-      "body": "Eventual consistency needs a conflict rule. Last write wins is simple but can silently discard a write. Dynamo-style stores can keep both versions and let the application merge them."
+      "body": "Eventual consistency needs a conflict rule. Last write wins is simple but can silently discard a write. Some stores keep both versions as siblings and let the application merge them (DDIA, chapter 5)."
     }
   },
   "quiz": {

@@ -45,6 +45,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Built for pages, not single keys",
+      "body": "Designing Data-Intensive Applications (chapter 3) calls the number of children per page the branching factor, typically several hundred, and works out that four levels of 4 KB pages with a branching factor of 500 can index up to 256 TB. Database Internals (chapter 2) explains the design goal: storage is read a whole page at a time, so a wide, shallow tree keeps the number of page reads small."
+    },
     "a": {
       "title": "Usually a B+ tree variant",
       "body": "Database indexes are usually B-tree variants where the leaves hold the entries, kept in sorted order so range queries are cheap too. PostgreSQL's documentation describes the index as a tree of pages."

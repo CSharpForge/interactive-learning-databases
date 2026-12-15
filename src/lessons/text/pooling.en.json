@@ -61,13 +61,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Where connections arrive",
+      "body": "Database Internals (chapter 1) breaks a database server into parts: requests arrive through a transport subsystem that handles communication with clients, then pass through the query processor and execution engine down to storage. A pool sits in front of that first part, so many clients share a few connections."
+    },
     "a": {
       "title": "Smaller than you think",
       "body": "The HikariCP pool-sizing guide gives a starting formula of roughly (cores × 2) plus the number of disks, and explains that a bigger pool often makes things slower. Start small and measure."
     },
     "b": {
-      "title": "Poolers exist",
-      "body": "PgBouncer is a lightweight pooler placed in front of PostgreSQL. PostgreSQL's max_connections defaults to 100 and every connection uses memory, so unlimited clients cannot each hold one."
+      "title": "Each connection costs the server",
+      "body": "Databases cap the number of connections because each one holds memory and other resources on the server. Separate poolers can also sit in front of the database and share a few connections among many clients."
     }
   },
   "quiz": {

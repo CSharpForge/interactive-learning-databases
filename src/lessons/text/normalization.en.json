@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Store an ID, not the text",
+      "body": "Designing Data-Intensive Applications (chapter 2) explains why pointing to a record beats copying its text: the meaningful information lives in one place, so a change is made once and cannot disagree with itself. It calls removing this duplication the key idea behind normalization, and notes that it relies on many-to-one relationships, which relational databases handle well."
+    },
     "a": {
       "title": "The normal forms",
       "body": "The usual ladder is first normal form (atomic values), then second and third (no dependence on part of the key or on non-key columns). Microsoft's normalization primer walks through each step."

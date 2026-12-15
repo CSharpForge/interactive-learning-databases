@@ -56,6 +56,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Read skew and snapshot isolation",
+      "body": "Designing Data-Intensive Applications (chapter 7) calls this anomaly read skew, and the usual fix snapshot isolation: each transaction reads from one consistent snapshot. It warns that the names are a mess: PostgreSQL and MySQL call their snapshot isolation \"repeatable read\", and what that level guarantees differs between databases."
+    },
     "a": {
       "title": "Three classic anomalies",
       "body": "PostgreSQL's documentation lists the phenomena isolation levels prevent: a dirty read (seeing uncommitted data), a nonrepeatable read (re-reading changed data) and a phantom read (a query returning a different set of rows). Stronger levels prevent more of them."

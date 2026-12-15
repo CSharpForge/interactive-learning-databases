@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Atomicity means it can be aborted",
+      "body": "Designing Data-Intensive Applications (chapter 7) suggests a clearer word for the A in ACID: abortability. If a transaction fails part-way, the database throws away everything it wrote, so the application can safely try again. It also points out that the C is really a property of the application, which defines what consistent data looks like."
+    },
     "a": {
       "title": "The A in ACID",
       "body": "ACID stands for atomicity, consistency, isolation and durability. This lesson shows atomicity; the lessons on concurrency and the write-ahead log cover isolation and durability."

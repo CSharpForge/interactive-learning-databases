@@ -80,9 +80,9 @@
     }
   },
   "deeper": {
-    "a": {
-      "title": "No design wins every job",
-      "body": "Checkout, search and reporting pull in different directions. That is why large systems often keep several stores, each shaped for one job."
+    "book": {
+      "title": "No one tool fits every job",
+      "body": "Designing Data-Intensive Applications (chapter 12) argues that no single piece of software suits every way data is used, so larger applications combine several: for example a database for transactions, a search index and an analytics store, keeping them in sync by deriving one from another."
     },
     "b": {
       "title": "Measure, do not guess",

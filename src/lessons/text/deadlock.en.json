@@ -56,6 +56,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A cycle in the waits-for graph",
+      "body": "Database Internals (chapter 5) describes how a deadlock is found: the database tracks which transaction waits for which in a waits-for graph and aborts one when the graph has a cycle; simpler systems use timeouts. Designing Data-Intensive Applications (chapter 7) adds that with lock-based isolation, deadlocks are common enough that applications must be ready to retry."
+    },
     "a": {
       "title": "Detect, abort, retry",
       "body": "PostgreSQL automatically detects deadlock situations and resolves them by aborting one of the transactions, so the others can complete. Which one it aborts is hard to predict, so the application should be ready to retry."

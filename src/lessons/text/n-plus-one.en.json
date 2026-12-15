@@ -49,6 +49,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A join done by hand",
+      "body": "Designing Data-Intensive Applications (chapter 2) notes that when the database does not do the join, the application has to emulate it by making several queries, moving the work into application code. It also observes that object-relational mappers reduce boilerplate but cannot completely hide the mismatch between objects and tables."
+    },
     "a": {
       "title": "Why it hides well",
       "body": "Each query is fast and correct, so nothing looks wrong with one post. The cost only appears with many rows, and object-relational mappers can generate the extra queries invisibly through lazy loading."
