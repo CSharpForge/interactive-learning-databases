@@ -3,6 +3,7 @@ import { poly, UNIT } from './iso'
 import { chipText } from '../story/text'
 import type { StackState } from '../story/types'
 import { chipWidth } from './labels'
+import { useCamera } from './tween'
 import './iso.css'
 
 const COS = 0.866
@@ -29,8 +30,10 @@ export function StackScene({ state }: { state: StackState }) {
   )
   const width = Math.max(360, Math.ceil(LABEL_X + rowWidth + 14))
 
+  const viewBox = useCamera(0, width, height)
+
   return (
-    <svg className="iso-scene iso-scene--stack" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t('scene.stack')}>
+    <svg className="iso-scene iso-scene--stack" viewBox={viewBox} role="img" aria-label={t('scene.stack')}>
       {[...state.layers].reverse().map((layer, ri) => {
         const i = n - 1 - ri // index from the top
         const z0 = ri * PITCH
