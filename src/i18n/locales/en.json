@@ -62,7 +62,8 @@
     "fleet": "Isometric map of one part connected to several others, with lanes showing where data goes.",
     "sequence": "Diagram of programs and databases with arrows showing the messages they send each other.",
     "stack": "Stack of slabs showing the levels of a tree, one page per level.",
-    "chart": "Chart of response time against load."
+    "chart": "Chart of response time against load.",
+    "tree": "Outline of a tree of objects: each row is one object, indented under the one that contains it."
   },
   "chart": {
     "load": "Load (% of capacity)",
