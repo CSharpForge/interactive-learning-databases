@@ -20,4 +20,5 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Deploy: see the runbook in `../CLAUDE.md` (container `ila-databases` on 192.168.0.200 behind NPM).
 
 ## Books
-Lessons are based on: Designing Data-Intensive Applications (Kleppmann), Database Internals (Petrov). See `src/lessons/sources.ts` and the parent CLAUDE.md, "Books first".
+Lessons are based on: Designing Data-Intensive Applications (Kleppmann), Database Internals (Petrov), and for the SQL
+injection lesson SQL Antipatterns, Volume 1 (Karwin, 2022, chapter 21 "SQL Injection"; added 2026-12-15 with the user's OK). See `src/lessons/sources.ts` and the parent CLAUDE.md, "Books first".

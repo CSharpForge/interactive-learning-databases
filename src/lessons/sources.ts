@@ -10,6 +10,10 @@ export const BOOKS = {
     chapters: { 1: "Reliable, Scalable, and Maintainable Applications", 2: "Data Models and Query Languages", 3: "Storage and Retrieval", 4: "Encoding and Evolution", 5: "Replication", 6: "Partitioning", 7: "Transactions", 8: "The Trouble with Distributed Systems", 9: "Consistency and Consensus", 10: "Batch Processing", 11: "Stream Processing", 12: "The Future of Data Systems" } },
   dbi: { title: "Database Internals", authors: "Alex Petrov", year: 2019, url: "https://www.oreilly.com/library/view/database-internals/9781492040330/",
     chapters: { 1: "Introduction and Overview", 2: "B-Tree Basics", 3: "File Formats", 4: "Implementing B-Trees", 5: "Transaction Processing and Recovery", 6: "B-Tree Variants", 7: "Log-Structured Storage", 8: "Introduction and Overview", 9: "Failure Detection", 10: "Leader Election", 11: "Replication and Consistency", 12: "Anti-Entropy and Dissemination", 13: "Distributed Transactions", 14: "Consensus" } },
+  // Added for the SQL injection lesson (agreed with the user 2026-12-15). The publisher's contents list has no chapter
+  // numbers; its release notes say "Added Chapter 21, SQL Injection", so only that chapter is listed here.
+  sqlap: { title: "SQL Antipatterns, Volume 1", authors: "Bill Karwin", year: 2022, url: "https://pragprog.com/titles/bksap1/sql-antipatterns-volume-1/",
+    chapters: { 21: "SQL Injection" } },
 } satisfies Record<string, Book>
 
 export const READING: Record<string, Reading[]> = {
@@ -26,15 +30,13 @@ export const READING: Record<string, Reading[]> = {
   'pooling': [{ book: 'dbi', chapter: 1 }],
   'row-column': [{ book: 'ddia', chapter: 3 }],
   'schema': [{ book: 'ddia', chapter: 12 }, { book: 'ddia', chapter: 3 }],
-  'sql-injection': [],
+  'sql-injection': [{ book: 'sqlap', chapter: 21 }],
   'transfer': [{ book: 'ddia', chapter: 7 }, { book: 'dbi', chapter: 5 }],
   'wal': [{ book: 'ddia', chapter: 3 }, { book: 'dbi', chapter: 5 }],
 }
 
 /** Lessons no book on the list covers, and why; they rest on their official page instead. */
-export const WITHOUT_BOOK: Record<string, string> = {
-  'sql-injection': "Neither book on the list covers injection attacks; OWASP is the authority.",
-}
+export const WITHOUT_BOOK: Record<string, string> = {}
 
 /** One official page per lesson, so a reader without the book can still check the idea. */
 export const SOURCES: Record<string, Source[]> = {

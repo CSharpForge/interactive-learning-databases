@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "An antipattern with a name",
+      "body": "SQL Antipatterns, Volume 1 (chapter 21) names the mistake \"execute unverified input as code\": text pasted into a query string changes what the query means. Karwin advises assuming any application that builds SQL has injection bugs until a review has looked for them, and says no single technique is enough, so you learn several."
+    },
     "a": {
       "title": "The primary defence",
       "body": "The OWASP cheat sheet lists parameterised queries (prepared statements) as the primary defence against SQL injection, ahead of allow-list input validation. Escaping by hand is strongly discouraged."
